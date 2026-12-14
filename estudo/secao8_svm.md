@@ -65,7 +65,7 @@ Explicação curta de cada termo usado nesta secção, pela ordem em que aparece
 
 - **O que vem das aulas:** a regra 1-SE (T5, ISLP cap. 6) e a ideia de que `C` e `gamma` controlam o sobreajuste (T8 p.22 e addendum).
 - **O problema da ordem dos slides (regra A):** ordenar por menor `C` e depois por menor `gamma` olha para um hiperparâmetro de cada vez. Como `C` e `gamma` se compensam, a configuração escolhida pode decorar mais o treino do que a melhor (no `poly`: `C` = 0.01, mas `gamma` = 0.3 e grau 3).
-- **A nossa regra (B):** dentro de 1 SE, a menor diferença treino - CV. Mede diretamente o sobreajuste, é igual para todos os kernels e é a medida "Treino - CV" da secção 7.
+- **A nossa regra (B):** dentro de 1 SE, a menor diferença treino - CV. Mede diretamente o sobreajuste, é igual para todos os kernels e é a medida "Treino - CV" da secção 7. Uma diferença negativa (CV acima do treino) conta como 0, porque é ruído dos folds ou *underfitting*; em empate fica a de maior F1 em CV.
 - **Os outros métodos:** a regra 1-SE é a mesma; muda a medida de "mais simples" (folhas na árvore, `min_samples_leaf` na RF, `C` no Lasso). No SVM não há um hiperparâmetro único que meça a complexidade.
 - **Frase:** "Entre os modelos empatados dentro de 1 SE escolhemos o que menos sobreajusta, medido pela diferença entre o F1 de treino e o de CV, porque no SVM `C` e `gamma` se compensam e não há uma ordem única de simplicidade."
 
@@ -134,7 +134,7 @@ Explicação curta de cada termo usado nesta secção, pela ordem em que aparece
 
 ### Texto no notebook (para reescrever)
 
-1. **O melhor SVM é o `rbf`** com `C` = 316, `gamma` = 0.001 e `class_weight` = `CW`. O `poly` tem o melhor F1 em CV (0.703) e o `rbf` (0.691) está dentro de 1 SE; pelo mesmo critério da 8.3, fica o que menos sobreajusta (diferença treino - CV de 0.08 no `rbf`, contra 0.10 no `poly`). No teste, o `rbf` tem F1 macro de 0.682, Recall de HT de 0.35 e Accuracy de 0.87.
+1. **O melhor SVM é o `rbf`** com `C` = 316, `gamma` = 0.001 e `class_weight` = `CW`. O `poly` tem o melhor F1 em CV (0.703) e o `rbf` (0.691) está dentro de 1 SE; pelo mesmo critério da 8.3, fica o que menos sobreajusta (diferença treino - CV de 0.08 no `rbf`, contra 0.11 no `poly`). No teste, o `rbf` tem F1 macro de 0.682, Recall de HT de 0.35 e Accuracy de 0.87.
 2. **O SVM fica atrás das árvores e da Random Forest.** Em CV, a Random Forest afinada (0.720) e as duas árvores podadas (0.713) ficam acima do SVM (0.691). A diferença para a RF (0.029) é menor do que o desvio-padrão entre folds (cerca de 0.045), por isso em CV estão próximos; mas no teste (0.744 e 0.748, contra 0.682) e no Recall de HT (0.65 e 0.53, contra 0.35) a RF e a árvore são claramente melhores.
 3. **Face aos modelos lineares da Parte 1, o ganho do SVM não se confirma no teste.** Em CV o SVM fica acima da Regressão Logística com Lasso 1-SE (0.645) e da LDA (0.612), mas no teste a Regressão Logística tem F1 macro de 0.706, acima do SVM. A diferença em CV é da ordem do desvio-padrão da Regressão Logística entre folds (0.059). A não linearidade do kernel ajuda pouco nestes dados, o que é coerente com a EDA: a separação das classes depende sobretudo da `HbA1c_level`, a que uma fronteira linear já se adapta.
 4. **O SVM é o menos interpretável.** Com kernel `rbf` não há coeficientes que se possam ler (só o kernel `linear` tem `coef_`), ao contrário da árvore (regras do tipo "se `HbA1c_level` > 6.67 então DI") e do GAM (uma curva de efeito por variável). Num contexto clínico, com um desempenho igual ou pior, não há razão para preferir o SVM.
