@@ -95,6 +95,7 @@ Every pull request to `master` runs the workflow in `.github/workflows/ci.yml`:
 
 1. **checks**: every notebook is a valid `.ipynb`, there are no merge conflict markers, and there are no en dashes, em dashes, middle dots or minus signs in the tracked text files (run locally with `python .github/scripts/check_repo.py`).
 2. **notebook**: installs `requirements.txt`, takes the dataset from the Entrega 1 zip and runs the whole notebook (Restart & Run All). The executed notebook is attached to the run as the `notebook-executado` artifact, so reviewers can see the outputs without running it.
+   The notebook only runs when something that can change its result changed since the last commit where this check passed: a code cell, `requirements.txt`, the dataset zip or the CI files. A commit that only changes markdown or outputs (for example, rewriting conclusions) passes in under a minute. After a merge, the push to `master` does not run the notebook again, because the branch had to be up to date and the same code already passed in the pull request. A manual run (`workflow_dispatch`) always runs it. The decision is made by `.github/scripts/notebook_needed.py`, and the reason is shown in the run summary.
 
 `master` is protected: changes go in through pull requests, both checks must pass, the branch must be up to date with `master`, and the repository owner (`.github/CODEOWNERS`) must approve.
 
