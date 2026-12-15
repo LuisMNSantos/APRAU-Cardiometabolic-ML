@@ -24,7 +24,10 @@ Projeto/
 ├── notebooks/
 │   ├── aprau_grupo18.ipynb               # Main project notebook (all tasks)
 │   ├── dataset_grupo_18.csv              # Dataset (2000 patient records, excluded from VCS)
-│   └── dataset_grupo_18_cleaned.csv      # Cleaned dataset exported by the notebook
+│   ├── dataset_grupo_18_cleaned.csv      # Cleaned dataset exported by the notebook
+│   └── cache/q_learning_avaliacoes.json  # Section 10: CV of every subset the Q-learning agent visited
+│                                         # (about 1.5 h to recompute; only used if the data, pool, models
+│                                         # and CV are the same, checked by a signature)
 ├── requirements.txt
 └── README.md
 ```
@@ -95,7 +98,7 @@ Every pull request to `master` runs the workflow in `.github/workflows/ci.yml`:
 
 1. **checks**: every notebook is a valid `.ipynb`, there are no merge conflict markers, and there are no en dashes, em dashes, middle dots or minus signs in the tracked text files (run locally with `python .github/scripts/check_repo.py`).
 2. **notebook**: installs `requirements.txt`, takes the dataset from the Entrega 1 zip and runs the whole notebook (Restart & Run All). The executed notebook is attached to the run as the `notebook-executado` artifact, so reviewers can see the outputs without running it.
-   The notebook only runs when something that can change its result changed since the last commit where this check passed: a code cell, `requirements.txt`, the dataset zip or the CI files. A commit that only changes markdown or outputs (for example, rewriting conclusions) passes in under a minute. After a merge, the push to `master` does not run the notebook again, because the branch had to be up to date and the same code already passed in the pull request. A manual run (`workflow_dispatch`) always runs it. The decision is made by `.github/scripts/notebook_needed.py`, and the reason is shown in the run summary.
+   The notebook only runs when something that can change its result changed since the last commit where this check passed: a code cell, `requirements.txt`, the dataset zip, the section 10 cache (`notebooks/cache`) or the CI files. A commit that only changes markdown or outputs (for example, rewriting conclusions) passes in under a minute. After a merge, the push to `master` does not run the notebook again, because the branch had to be up to date and the same code already passed in the pull request. A manual run (`workflow_dispatch`) always runs it. The decision is made by `.github/scripts/notebook_needed.py`, and the reason is shown in the run summary.
 
 `master` is protected: changes go in through pull requests, both checks must pass, the branch must be up to date with `master`, and the repository owner (`.github/CODEOWNERS`) must approve.
 
