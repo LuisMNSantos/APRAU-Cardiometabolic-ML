@@ -1,7 +1,7 @@
 """Decides whether the CI notebook job has to execute the notebook (Restart & Run All).
 
 The notebook takes about 30 minutes in CI, but its result only depends on the code cells, the
-dependencies, the dataset and the CI itself. Markdown and saved outputs do not change it. So the job
+dependencies, the dataset, the cache of section 10 and the CI itself. Markdown and saved outputs do not change it. So the job
 compares those inputs with the ones of the last commit whose 'notebook' check passed, and only
 executes the notebook when something changed:
 
@@ -27,7 +27,8 @@ sys.stdout.reconfigure(encoding='utf-8')  # the Windows console is not UTF-8 by 
 NOTEBOOK = 'notebooks/aprau_grupo18.ipynb'
 # Files that can change the result of the notebook run, besides its code cells
 WATCHED_FILES = ['requirements.txt', '.github/workflows/ci.yml', '.github/scripts/notebook_needed.py']
-WATCHED_DIRS = ['Entrega1']   # the dataset comes from the zip in Entrega1
+# The dataset comes from the zip in Entrega1; notebooks/cache has the evaluations of section 10 (Q-learning)
+WATCHED_DIRS = ['Entrega1', 'notebooks/cache']
 CHECK_NAME = 'notebook'
 
 
